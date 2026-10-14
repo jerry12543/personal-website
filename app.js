@@ -57,8 +57,33 @@ closeBtn.addEventListener("click", () => {
 });
 
 const wasteTimeSection = document.querySelector(".waste-time-section");
+const wasteTimeCopy = document.getElementById("wasteTimeCopy");
 const wasteTimeVideo = openBtn.querySelector(".waste-time-video");
 let scrollSyncFrame = 0;
+
+function setWasteTimeCopyState(active) {
+  openBtn.classList.toggle("is-copy-hovered", active);
+}
+
+wasteTimeCopy.addEventListener("pointerenter", (event) => {
+  if (event.pointerType !== "touch") setWasteTimeCopyState(true);
+});
+wasteTimeCopy.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "touch") setWasteTimeCopyState(false);
+});
+document.documentElement.addEventListener("pointerleave", () => {
+  setWasteTimeCopyState(true);
+});
+document.documentElement.addEventListener("pointerenter", () => {
+  setWasteTimeCopyState(false);
+});
+window.addEventListener("blur", () => setWasteTimeCopyState(true));
+window.addEventListener("focus", () => {
+  setWasteTimeCopyState(
+    !document.documentElement.matches(":hover") ||
+      wasteTimeCopy.matches(":hover"),
+  );
+});
 
 function getWasteTimeScrollProgress() {
   const scrollRange = wasteTimeSection.offsetHeight - window.innerHeight;
