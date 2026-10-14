@@ -6,21 +6,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>welcome!</title>
+    <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
     <!-- Link to styles-->
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="canvas/modal-canvas.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Cinzel&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Cinzel&family=Lora:wght@400;500&display=swap"
         rel="stylesheet" />
     <script defer src="app.js"></script>
+    <script defer src="clock-sand.js"></script>
     <script defer src="canvas/modal-canvas.iife.js"></script>
     <script defer src="modal-canvas.js"></script>
 </head>
 
 <body>
-    <section>
-        <h1 id="time"></h1>
-    </section>
+    <div class="clock-scroll-stage" id="clockScrollStage">
+        <section class="clock-section" id="clockSection">
+            <canvas class="clock-glyph-canvas" id="clockGlyphCanvas" aria-hidden="true"></canvas>
+            <h1 class="visually-hidden" id="time"></h1>
+        </section>
+    </div>
 
     <section class="waste-time-section">
         <article class="waste-time-copy" id="wasteTimeCopy">

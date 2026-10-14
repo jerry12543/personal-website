@@ -1,16 +1,3 @@
-function updateTime() {
-  const timeElement = document.getElementById("time");
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2, "0");
-  const minutes = String(now.getMinutes()).padStart(2, "0");
-  const seconds = String(now.getSeconds()).padStart(2, "0");
-  const timeString = `${hours}:${minutes}:${seconds}`;
-  timeElement.textContent = timeString;
-}
-
-setInterval(updateTime, 1000);
-updateTime();
-
 async function loadFooterSocials() {
   const container = document.getElementById("footerSocials");
   const response = await fetch("data/socials.json");
@@ -86,6 +73,8 @@ window.addEventListener("focus", () => {
 });
 
 function getWasteTimeScrollProgress() {
+  if (wasteTimeSection.classList.contains("is-transition-fixed")) return 0;
+
   const scrollRange = wasteTimeSection.offsetHeight - window.innerHeight;
   if (scrollRange <= 0) return 0;
 
