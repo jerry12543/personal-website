@@ -23,7 +23,6 @@
     <div class="clock-scroll-stage" id="clockScrollStage">
         <section class="clock-section" id="clockSection">
             <canvas class="clock-glyph-canvas" id="clockGlyphCanvas" aria-hidden="true"></canvas>
-            <h1 class="visually-hidden" id="time"></h1>
         </section>
     </div>
 
@@ -163,14 +162,26 @@
 
     <footer class="footer">
         <div class="footer-upper">
-            <nav class="footer-socials" id="footerSocials" aria-label="Social links"></nav>
+            <nav class="footer-socials" aria-label="Social links">
+                <div class="footer-social-categories" role="group" aria-label="Social link categories">
+                    <button class="footer-social-category is-highlighted" type="button" data-social-group="0"
+                        aria-pressed="true">taste</button>
+                    <span aria-hidden="true">|</span>
+                    <button class="footer-social-category" type="button" data-social-group="1"
+                        aria-pressed="false">see</button>
+                </div>
+                <div class="footer-social-list" id="footerSocials"></div>
+            </nav>
             <div class="footer-taglines">
                 <p>no man is a failure who has friends.</p>
                 <p>let's connect!</p>
             </div>
         </div>
-        <div class="footer-wordmark" aria-hidden="true">
-            <span class="footer-wordmark-text">Jerry Zhu</span>
+        <div class="footer-wordmark">
+            <a class="footer-wordmark-link" href="https://linkedin.com/in/jerry-y-zhu" target="_blank"
+                rel="noopener noreferrer" aria-label="Jerry Zhu on LinkedIn">
+                <span class="footer-wordmark-text">Jerry Zhu</span>
+            </a>
         </div>
     </footer>
 </body>

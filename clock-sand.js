@@ -1,6 +1,5 @@
 (() => {
   const canvas = document.getElementById("clockGlyphCanvas");
-  const timeElement = document.getElementById("time");
   const clockStage = document.getElementById("clockScrollStage");
   const clockSection = document.getElementById("clockSection");
   const copySection = document.querySelector(".waste-time-section");
@@ -17,6 +16,8 @@
   let rows = 0;
   let grid = [];
   let timeCells = [];
+
+  // 8 segment clock taken from here: https://www.youtube.com/watch?v=RTB5XhjbgZA&list=LL&index=5&t=499s
   const segmentGrids = {
     A: [".###.", "#....", ".....", ".....", ".....", ".....", ".....", ".....", "....."],
     B: [".....", "....#", "....#", "...#.", "...#.", ".....", ".....", ".....", "....."],
@@ -27,10 +28,23 @@
     G: [".....", ".....", ".....", ".....", ".....", "...##", "....#", "....#", "....."],
     H: [".....", ".....", ".....", ".....", ".....", ".....", ".....", "#...#", "####."],
   };
+
+  const segmentsByDigit = {
+    0: ["F", "G", "H"],
+    1: ["D", "E"],
+    2: ["A", "B", "F", "H"],
+    3: ["A", "B", "G", "H"],
+    4: ["C", "D", "E"],
+    5: ["A", "C", "G", "H"],
+    6: ["B", "F", "G", "H"],
+    7: ["A", "B", "F"],
+    8: ["A", "B", "C", "F", "G", "H"],
+    9: ["A", "B", "C", "F"],
+  };
+
   let lastVisibleTime = "";
   let animationFrame = 0;
   let scrollProgress = 0;
-  let lastAccessibleTime = "";
   let clockTimer = 0;
 
   function clamp(value, min = 0, max = 1) {
@@ -49,7 +63,6 @@
     const seconds = String(now.getSeconds()).padStart(2, "0");
     const tenth = Math.floor(now.getMilliseconds() / 100);
     return {
-      accessible: `${hours}:${minutes}:${seconds}`,
       hours,
       minuteDigits: minutes,
       secondDigits: seconds,
@@ -57,11 +70,10 @@
     };
   }
 
+  // show different number of digits based on how far down the user has scrolled
   function getVisibleTime(parts) {
     if (scrollProgress < 0.18) return `${parts.hours} ${parts.minuteDigits}`;
-    if (scrollProgress < 0.36) {
-      return `${parts.hours} ${parts.minuteDigits} ${parts.secondDigits}`;
-    }
+    if (scrollProgress < 0.36) return `${parts.hours} ${parts.minuteDigits} ${parts.secondDigits}`;
     return `${parts.hours} ${parts.minuteDigits} ${parts.secondDigits}.${parts.tenth}`;
   }
 
@@ -91,8 +103,7 @@
     if (visibleTime === lastVisibleTime) return;
     lastVisibleTime = visibleTime;
 
-    const headingStyle = getComputedStyle(timeElement);
-    const fontSize = parseFloat(headingStyle.fontSize);
+    const fontSize = parseFloat(getComputedStyle(clockSection).fontSize);
     const digitHeight = fontSize * 0.86;
     const naturalDigitWidth = digitHeight * 0.48;
     const naturalDigitGap = digitHeight * 0.12;
@@ -125,27 +136,6 @@
       characters.length * digitPairColumns + (characters.length - 1) * gapPairColumns;
     const firstPairColumn = Math.floor((gridColumns - totalPairColumns) / 2);
     const litCells = new Map();
-    // Segment masks follow the supplied A-H table exactly.
-    const segmentsByDigit = {
-      A: ["A"],
-      B: ["B"],
-      C: ["C"],
-      D: ["D"],
-      E: ["E"],
-      F: ["F"],
-      G: ["G"],
-      H: ["H"],
-      0: ["F", "G", "H"],
-      1: ["D", "E"],
-      2: ["A", "B", "F", "H"],
-      3: ["A", "B", "G", "H"],
-      4: ["C", "D", "E"],
-      5: ["A", "C", "G", "H"],
-      6: ["B", "F", "G", "H"],
-      7: ["A", "B", "F"],
-      8: ["A", "B", "C", "F", "G", "H"],
-      9: ["A", "B", "C", "F"],
-    };
 
     function markCell(row, column, isDecimal = false) {
       column = clamp(column, 0, gridColumns - 1);
@@ -196,12 +186,8 @@
   function render() {
     animationFrame = 0;
     const parts = getTimeParts();
-    if (parts.accessible !== lastAccessibleTime) {
-      timeElement.textContent = parts.accessible;
-      lastAccessibleTime = parts.accessible;
-    }
     const visibleTime = getVisibleTime(parts);
-    const dissolveTimeline = clamp((scrollProgress - 0.3) / 0.72);
+    const dissolveTimeline = clamp((scrollProgress - 0.3) / 0.7);
     const dissolveProgress =
       dissolveTimeline * dissolveTimeline * (3 - 2 * dissolveTimeline);
     buildTimeCells(visibleTime);
@@ -229,7 +215,7 @@
         const seed = row * columns + column + 73;
         const trigger = 0.04 + getRandom(seed + 983) * 0.82;
         const brighten = smoothstep(trigger - 0.045, trigger + 0.045, dissolveProgress);
-        const fade = smoothstep(trigger + 0.12, trigger + 0.28, dissolveProgress);
+        const fade = smoothstep(trigger + 0.12, 1, dissolveProgress);
         const alpha = brighten * (1 - fade);
         if (alpha < 0.03) continue;
 
@@ -304,8 +290,6 @@
 
   function updateScroll() {
     const stageTop = clockStage.getBoundingClientRect().top + window.scrollY;
-    const scrollDistance = Math.max(clockStage.offsetHeight - window.innerHeight, 1);
-    const stageProgress = clamp((window.scrollY - stageTop) / scrollDistance);
     scrollProgress = reducedMotion.matches
       ? 0
       : clamp((window.scrollY - stageTop) / Math.max(window.innerHeight, 1));
@@ -314,10 +298,6 @@
     copySection.style.setProperty(
       "--transition-reveal",
       reducedMotion.matches ? 1 : pageFade,
-    );
-    copySection.classList.toggle(
-      "is-transition-fixed",
-      !reducedMotion.matches && stageProgress < 1,
     );
     copySection.style.pointerEvents = reducedMotion.matches || pageFade > 0 ? "auto" : "none";
     scheduleClockTick();
