@@ -406,6 +406,17 @@ section {
     margin: 0;
 }
 
+.footer-portfolio-link a {
+    color: var(--color-fg-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-portfolio-link a:hover,
+.footer-portfolio-link a:focus-visible {
+    color: var(--color-fg);
+}
+
 .footer-wordmark {
     position: sticky;
     bottom: 0;

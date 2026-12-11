@@ -1,0 +1,182 @@
+:root {
+    color-scheme: dark;
+    --portfolio-bg: #1c0221;
+    --portfolio-fg: #ffe6e8;
+    --portfolio-muted: rgba(255, 230, 232, 0.56);
+    --portfolio-rule: rgba(255, 230, 232, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--portfolio-bg);
+    color: var(--portfolio-fg);
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+a {
+    color: inherit;
+}
+
+.portfolio-page {
+    width: min(100% - 64px, 1440px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 32px 0 40px;
+}
+
+.portfolio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.site-name,
+.back-link {
+    text-decoration: none;
+}
+
+.site-name {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1.15rem;
+}
+
+.back-link {
+    color: var(--portfolio-muted);
+    font-size: 1.1rem;
+    transition: color 180ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+    color: var(--portfolio-fg);
+}
+
+.portfolio-intro {
+    padding: clamp(72px, 14vh, 160px) 0 72px;
+}
+
+.eyebrow,
+.project-type {
+    margin: 0;
+    color: var(--portfolio-muted);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.85rem;
+}
+
+.portfolio-intro h1 {
+    max-width: 900px;
+    margin: 14px 0 0;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+}
+
+.intro-copy {
+    margin: 18px 0 0;
+    color: var(--portfolio-muted);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+}
+
+.project-entry {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.65fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 36px 0 42px;
+    border-top: 1px solid var(--portfolio-rule);
+}
+
+.project-number {
+    margin: -12px 0 0;
+    color: rgba(255, 230, 232, 0.16);
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 1;
+}
+
+.project-content {
+    max-width: 780px;
+}
+
+.project-content h2 {
+    margin: 8px 0 12px;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+}
+
+.project-description,
+.project-credit {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.35;
+}
+
+.project-credit {
+    margin-top: 8px;
+    color: var(--portfolio-muted);
+}
+
+.download-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 24px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--portfolio-rule);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease;
+}
+
+.download-link span {
+    color: var(--portfolio-muted);
+    font-size: 0.95rem;
+}
+
+.download-link:hover,
+.download-link:focus-visible {
+    border-color: var(--portfolio-fg);
+    color: var(--portfolio-fg);
+}
+
+.download-note {
+    margin: 20px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+    .portfolio-page {
+        width: calc(100% - 40px);
+        padding-top: 24px;
+    }
+
+    .portfolio-intro {
+        padding: 90px 0 56px;
+    }
+
+    .portfolio-intro h1 {
+        font-size: clamp(3.25rem, 15vw, 5rem);
+    }
+
+    .project-entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 26px 0 32px;
+    }
+
+    .project-number {
+        margin: 0;
+        font-size: 2.5rem;
+    }
+
+    .download-link {
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        font-size: 1.15rem;
+    }
+}
