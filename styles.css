@@ -6,7 +6,7 @@
     /* text */
     --color-fg-muted: rgba(255, 230, 232, 0.45);
     /* faded text */
-    --color-modal-bg: #a4c4df;
+    --color-modal-bg: #4692cb;
 }
 
 html {
@@ -147,11 +147,6 @@ section {
     opacity: 0;
 }
 
-.waste-time-card:focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: 3px;
-}
-
 .waste-time-card-content {
     position: absolute;
     inset: 0;
@@ -289,9 +284,15 @@ section {
     cursor: pointer;
 }
 
+.waste-time-card:focus-visible,
 .musings-photo button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -5px;
+    outline: none;
+}
+
+.waste-time-card:focus-visible .waste-time-card-content,
+.musings-photo button:focus-visible span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 html:has(.musings-dialog[open]) {
@@ -312,8 +313,8 @@ html:has(.musings-dialog[open]) {
     overflow: auto;
     overscroll-behavior: contain;
     color-scheme: light;
-    background: #8b2838;
-    color: #fff4ef;
+    background: #8c001a;
+    color: var(--color-fg);
     font: 400 1rem/1.7 "Lora", Georgia, serif;
 }
 
@@ -340,6 +341,11 @@ html:has(.musings-dialog[open]) {
     font-size: 2rem;
     font-weight: 500;
     line-height: 1.2;
+}
+
+.musings-reader:has(#musingsIndex:not([hidden])) > h2 {
+    font-size: 1.25rem;
+    line-height: 1.5;
 }
 
 #musingsList {
@@ -409,7 +415,7 @@ html:has(.musings-dialog[open]) {
     position: fixed;
     inset: var(--modal-close-inset) var(--modal-close-inset) auto auto;
     z-index: 101;
-    color: #fff4ef;
+    color: var(--color-fg);
 }
 
 .modal > .modal-close:focus-visible {

@@ -2,6 +2,7 @@ const trigger = document.getElementById("musingsOpen");
 const dialog = document.getElementById("musingsDialog");
 const closeButton = document.getElementById("musingsClose");
 const title = document.getElementById("musingsDialogTitle");
+const indexTitle = title.textContent;
 const index = document.getElementById("musingsIndex");
 const list = document.getElementById("musingsList");
 const status = document.getElementById("musingsStatus");
@@ -26,7 +27,7 @@ async function fetchLocal(url, signal) {
 
 function showIndex() {
   request?.abort();
-  title.textContent = "musings";
+  title.textContent = indexTitle;
   article.replaceChildren();
   article.hidden = true;
   closeButton.setAttribute("aria-label", "Close musings");
