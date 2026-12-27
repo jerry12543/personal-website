@@ -105,9 +105,6 @@ section {
 
 /* ── Waste Time Card ── */
 .waste-time-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     align-self: start;
     grid-column: 2;
     grid-row: 1;
@@ -122,7 +119,7 @@ section {
     text-decoration: none;
     background-color: #c8a69f;
     background-image:
-        linear-gradient(rgba(255, 241, 232, 0.26), rgba(48, 7, 18, 0.16)),
+        linear-gradient(rgba(24, 15, 28, 0.16), rgba(24, 15, 28, 0.42) 50%, rgba(48, 7, 18, 0.16)),
         url("data/assets/wastingtime.png");
     background-position: center;
     background-size: cover;
@@ -156,69 +153,23 @@ section {
 
 .waste-time-card-content {
     position: absolute;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    width: min(44rem, calc(100% - 3rem));
-    text-align: center;
+    inset: 0;
+    width: min(28ch, 82%);
+    height: fit-content;
+    margin: auto;
+    color: #fff;
+    font: 500 1.375rem/1.4 "Avenir Next", Avenir, system-ui, sans-serif;
+    text-align: left;
     transition:
         opacity 150ms ease,
         transform 220ms ease;
     z-index: 1;
 }
 
-.waste-time-card-quote {
-    margin: 0;
-    color: #650d2b;
-    text-shadow: 0 3px 14px rgba(255, 244, 237, 0.72);
-}
-
-.waste-time-card-quote-text {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    font-family: "Cinzel", Georgia, serif;
-    font-weight: 400;
-    line-height: 1.1;
-}
-
 .waste-time-card-invitation {
-    color: #fff4f1;
-    font-family: "Cinzel", Georgia, serif;
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    line-height: 1.3;
     opacity: 0;
-    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.88);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     transform: translateY(1.25rem);
-}
-
-.waste-time-card-small-line,
-.waste-time-card-display-line,
-.waste-time-card-composed-line {
-    display: block;
-}
-
-.waste-time-card-composed-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.55rem;
-}
-
-.waste-time-card-small-line {
-    font-size: 0.58em;
-    letter-spacing: 0.28em;
-    line-height: 1.6;
-}
-
-.waste-time-card-display-line {
-    font-size: 3.25rem;
-    letter-spacing: 0.14em;
-    line-height: 1.12;
-    white-space: nowrap;
 }
 
 .waste-time-card:where(.is-video-enabled):hover .waste-time-card-invitation,
@@ -278,22 +229,7 @@ section {
     }
 
     .waste-time-card-content {
-        width: calc(100% - 2.5rem);
-    }
-
-    .waste-time-card-display-line {
-        font-size: min(1.75rem, 6.5svh);
-        letter-spacing: 0.06em;
-        white-space: normal;
-    }
-
-    .waste-time-card-small-line {
-        letter-spacing: 0.12em;
-    }
-
-    .waste-time-card-composed-line {
-        justify-content: flex-start;
-        gap: 0.3rem;
+        font-size: 1rem;
     }
 }
 
@@ -310,6 +246,143 @@ section {
         opacity: 1;
         margin-top: 0;
     }
+}
+
+.musings-section {
+    min-height: 0;
+    padding: clamp(8rem, 20svh, 14rem) 1.5rem;
+}
+
+.musings-photo {
+    position: relative;
+    width: min(24rem, 100%);
+}
+
+.musings-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.musings-photo h2 {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: #fff;
+    font: 500 1.375rem/1.4 "Avenir Next", Avenir, system-ui, sans-serif;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.musings-photo button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-shadow: inherit;
+    cursor: pointer;
+}
+
+.musings-photo button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+html:has(.musings-dialog[open]) {
+    overflow: hidden;
+}
+
+.musings-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color-scheme: light;
+    background: #faf9f7;
+    color: #242224;
+    font: 400 1rem/1.7 "Lora", Georgia, serif;
+}
+
+.musings-dialog-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    background: inherit;
+}
+
+.musings-dialog-actions button {
+    min-height: 2.75rem;
+    border: 0;
+    padding: 0 0.5rem;
+    background: none;
+    color: inherit;
+    font: 500 1rem/1 "Avenir Next", Avenir, system-ui, sans-serif;
+    cursor: pointer;
+}
+
+#musingsClose {
+    width: 2.75rem;
+    margin-inline-start: auto;
+    font-size: 1.5rem;
+}
+
+.musings-reader {
+    box-sizing: content-box;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem 5rem;
+    overflow-wrap: anywhere;
+}
+
+.musings-reader > h2 {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+#musingsList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#musingsStatus:empty {
+    margin: 0;
+}
+
+#musingsList li + li {
+    margin-top: 0.65rem;
+}
+
+.musings-reader a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+}
+
+.musings-reader img {
+    max-width: 100%;
+    height: auto;
+}
+
+.musings-reader pre {
+    overflow: auto;
 }
 
 /* ── Modal ── */

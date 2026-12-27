@@ -18,6 +18,7 @@
     <script defer src="clock-sand.js"></script>
     <script defer src="canvas/modal-canvas.iife.js"></script>
     <script defer src="modal-canvas.js"></script>
+    <script type="module" src="musings.js"></script>
 </head>
 
 <body>
@@ -124,34 +125,40 @@
             <video class="waste-time-video" data-src="data/assets/wastingtime-hover-scrub.mp4" muted playsinline
                 preload="auto" aria-hidden="true"></video>
             <span class="waste-time-card-content waste-time-card-quote">
-                <span class="waste-time-card-quote-text">
-                    <span class="waste-time-card-composed-line">
-                        <span class="waste-time-card-small-line">the</span>
-                        <span class="waste-time-card-display-line">time</span>
-                    </span>
-                    <span class="waste-time-card-composed-line">
-                        <span class="waste-time-card-small-line">you</span>
-                        <span class="waste-time-card-display-line">enjoy</span>
-                    </span>
-                    <span class="waste-time-card-display-line">wasting</span>
-                    <span class="waste-time-card-composed-line">
-                        <span class="waste-time-card-small-line">is</span>
-                        <span class="waste-time-card-display-line">not</span>
-                    </span>
-                    <span class="waste-time-card-composed-line">
-                        <span class="waste-time-card-display-line">wasted</span>
-                        <span class="waste-time-card-small-line">time</span>
-                    </span>
-                </span>
+                the time you enjoy wasting is not wasted time.
             </span>
             <span class="waste-time-card-content waste-time-card-invitation">
-                <span class="waste-time-card-small-line">anybody wanna</span>
-                <span class="waste-time-card-display-line">waste</span>
-                <span class="waste-time-card-small-line">some</span>
-                <span class="waste-time-card-display-line">time?</span>
+                anybody wanna waste some time?
             </span>
         </a>
     </section>
+
+    <section class="musings-section" aria-labelledby="musings-title">
+        <div class="musings-photo">
+            <img src="data/assets/athena.jpg" width="1019" height="1653" loading="lazy"
+                alt="A bronze statue holding a spear and shield beneath strings of lights">
+            <h2 id="musings-title">
+                <button id="musingsOpen" type="button" aria-haspopup="dialog" aria-controls="musingsDialog">
+                    musings
+                </button>
+            </h2>
+        </div>
+    </section>
+
+    <dialog class="musings-dialog" id="musingsDialog" aria-labelledby="musingsDialogTitle">
+        <div class="musings-dialog-actions">
+            <button id="musingsBack" type="button" hidden>← musings</button>
+            <button id="musingsClose" type="button" aria-label="Close musings">×</button>
+        </div>
+        <div class="musings-reader">
+            <h2 id="musingsDialogTitle" tabindex="-1">musings</h2>
+            <div id="musingsIndex">
+                <ul id="musingsList"></ul>
+                <p id="musingsStatus" role="status"></p>
+            </div>
+            <article id="musingsArticle" tabindex="-1" hidden></article>
+        </div>
+    </dialog>
 
     <div class="modal" id="wasteTimeModal" aria-hidden="true">
         <button class="modal-close" id="modalClose" aria-label="Close">
