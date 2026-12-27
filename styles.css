@@ -221,15 +221,15 @@ section {
     white-space: nowrap;
 }
 
-.waste-time-card:hover .waste-time-card-invitation,
-.waste-time-card:focus-visible .waste-time-card-invitation,
+.waste-time-card:where(.is-video-enabled):hover .waste-time-card-invitation,
+.waste-time-card:where(.is-video-enabled):focus-visible .waste-time-card-invitation,
 .waste-time-card.is-video-ready .waste-time-card-invitation {
     opacity: 1;
     transform: translateY(0);
 }
 
-.waste-time-card:hover .waste-time-card-quote,
-.waste-time-card:focus-visible .waste-time-card-quote,
+.waste-time-card:where(.is-video-enabled):hover .waste-time-card-quote,
+.waste-time-card:where(.is-video-enabled):focus-visible .waste-time-card-quote,
 .waste-time-card.is-video-ready .waste-time-card-quote {
     opacity: 0;
     transform: translateY(-1.25rem);
@@ -245,23 +245,21 @@ section {
     transform: translateY(0);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
     .clock-section {
         font-size: 5em;
     }
 
     .waste-time-section {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        display: flex;
+        flex-direction: column;
         gap: 0;
         padding: 0;
-        align-content: stretch;
     }
 
     .waste-time-copy {
         position: static;
-        grid-column: 1;
-        grid-row: 2;
+        align-self: stretch;
         margin: 0;
         padding: 2rem 1.5rem 4rem;
     }
@@ -271,13 +269,12 @@ section {
     }
 
     .waste-time-card {
-        grid-column: 1;
-        grid-row: 1;
-        position: relative;
+        order: -1;
+        z-index: 1;
         width: 100%;
-        height: 100vh;
+        height: min(42svh, 24rem);
+        flex-shrink: 0;
         margin-left: 0;
-        aspect-ratio: auto;
     }
 
     .waste-time-card-content {
@@ -285,7 +282,7 @@ section {
     }
 
     .waste-time-card-display-line {
-        font-size: clamp(1.6rem, 8vw, 2.25rem);
+        font-size: min(1.75rem, 6.5svh);
         letter-spacing: 0.06em;
         white-space: normal;
     }

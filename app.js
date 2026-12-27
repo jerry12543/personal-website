@@ -97,6 +97,9 @@ closeBtn.addEventListener("click", () => {
 const wasteTimeSection = document.querySelector(".waste-time-section");
 const wasteTimeCopy = document.getElementById("wasteTimeCopy");
 const wasteTimeVideo = openBtn.querySelector(".waste-time-video");
+const stillPhotoLayout = window.matchMedia(
+  "(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)",
+);
 let scrollSyncFrame = 0;
 
 function setWasteTimeCopyState(active) {
@@ -134,6 +137,7 @@ function getWasteTimeScrollProgress() {
 function syncWasteTimeVideo() {
   scrollSyncFrame = 0;
   if (
+    stillPhotoLayout.matches ||
     wasteTimeVideo.readyState < HTMLMediaElement.HAVE_METADATA ||
     !Number.isFinite(wasteTimeVideo.duration)
   ) {
@@ -153,7 +157,7 @@ function syncWasteTimeVideo() {
 }
 
 function queueWasteTimeVideoSync() {
-  if (!scrollSyncFrame) {
+  if (!stillPhotoLayout.matches && !scrollSyncFrame) {
     scrollSyncFrame = window.requestAnimationFrame(syncWasteTimeVideo);
   }
 }
@@ -161,9 +165,25 @@ function queueWasteTimeVideoSync() {
 wasteTimeVideo.addEventListener("loadedmetadata", queueWasteTimeVideoSync);
 wasteTimeVideo.addEventListener("loadeddata", queueWasteTimeVideoSync);
 wasteTimeVideo.addEventListener("seeked", () => {
+  if (stillPhotoLayout.matches) return;
   openBtn.classList.add("is-video-ready");
   queueWasteTimeVideoSync();
 });
 
 window.addEventListener("scroll", queueWasteTimeVideoSync, { passive: true });
 window.addEventListener("resize", queueWasteTimeVideoSync);
+
+function updateWasteTimeMedia() {
+  const videoEnabled = !stillPhotoLayout.matches;
+  openBtn.classList.toggle("is-video-enabled", videoEnabled);
+  if (videoEnabled) {
+    wasteTimeVideo.src = wasteTimeVideo.dataset.src;
+  } else if (wasteTimeVideo.hasAttribute("src")) {
+    openBtn.classList.remove("is-video-ready");
+    wasteTimeVideo.removeAttribute("src");
+    wasteTimeVideo.load();
+  }
+}
+
+stillPhotoLayout.addEventListener("change", updateWasteTimeMedia);
+updateWasteTimeMedia();
