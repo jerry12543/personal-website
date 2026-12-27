@@ -19,6 +19,7 @@
     <script defer src="canvas/modal-canvas.iife.js"></script>
     <script defer src="modal-canvas.js"></script>
     <script type="module" src="musings.js"></script>
+    <script type="module" src="creations.js"></script>
 </head>
 
 <body>
@@ -133,32 +134,56 @@
         </a>
     </section>
 
-    <section class="musings-section" aria-labelledby="musings-title">
-        <div class="musings-photo">
+    <section class="photo-section" aria-labelledby="musings-title">
+        <div class="photo-entry">
             <img src="data/assets/athena.jpg" width="1019" height="1653" loading="lazy"
                 alt="A bronze statue holding a spear and shield beneath strings of lights">
             <h2 id="musings-title">
-                <button id="musingsOpen" type="button" aria-haspopup="dialog" aria-controls="musingsDialog">
+                <button class="photo-entry-trigger" id="musingsOpen" type="button" aria-haspopup="dialog"
+                    aria-controls="musingsDialog">
                     <span>musings</span>
                 </button>
             </h2>
         </div>
     </section>
 
-    <dialog class="musings-dialog" id="musingsDialog" aria-labelledby="musingsDialogTitle">
-        <div class="musings-dialog-actions">
+    <section class="photo-section" aria-labelledby="creations-title">
+        <div class="photo-entry">
+            <img src="data/assets/mary.png" width="796" height="1168" loading="lazy"
+                alt="A statue of Mary with raised arms and a crown of stars">
+            <h2 id="creations-title">
+                <a class="photo-entry-trigger" id="creationsOpen" href="portfolio/" aria-haspopup="dialog"
+                    aria-controls="creationsDialog"><span>creations</span></a>
+            </h2>
+        </div>
+    </section>
+
+    <dialog class="reader-dialog" id="musingsDialog" aria-labelledby="musingsDialogTitle">
+        <div class="reader-dialog-actions">
             <button class="modal-close" id="musingsClose" type="button" aria-label="Close musings">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
             </button>
         </div>
-        <div class="musings-reader">
+        <div class="reader-content">
             <h2 id="musingsDialogTitle" tabindex="-1">All you have to do is say something nobody understands and they’ll do practically anything you want them to.</h2>
             <div id="musingsIndex">
                 <ul id="musingsList"></ul>
                 <p id="musingsStatus" role="status"></p>
             </div>
             <article id="musingsArticle" tabindex="-1" hidden></article>
+        </div>
+    </dialog>
+
+    <dialog class="reader-dialog" id="creationsDialog" aria-label="creations">
+        <div class="reader-dialog-actions">
+            <button class="modal-close" id="creationsClose" type="button" aria-label="Close creations">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div class="reader-content" id="creationsContent">
+            <p id="creationsStatus" role="status"></p>
         </div>
     </dialog>
 

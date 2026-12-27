@@ -244,23 +244,27 @@ section {
     }
 }
 
-.musings-section {
+.photo-section {
     min-height: 0;
     padding: clamp(8rem, 20svh, 14rem) 1.5rem;
 }
 
-.musings-photo {
+.photo-section + .photo-section {
+    padding-block-start: 0;
+}
+
+.photo-entry {
     position: relative;
     width: min(24rem, 100%);
 }
 
-.musings-photo img {
+.photo-entry img {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.musings-photo h2 {
+.photo-entry h2 {
     position: absolute;
     inset: 0;
     margin: 0;
@@ -270,7 +274,7 @@ section {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-.musings-photo button {
+.photo-entry-trigger {
     display: grid;
     place-items: center;
     width: 100%;
@@ -280,26 +284,27 @@ section {
     background: none;
     color: inherit;
     font: inherit;
+    text-decoration: none;
     text-shadow: inherit;
     cursor: pointer;
 }
 
 .waste-time-card:focus-visible,
-.musings-photo button:focus-visible {
+.photo-entry-trigger:focus-visible {
     outline: none;
 }
 
 .waste-time-card:focus-visible .waste-time-card-content,
-.musings-photo button:focus-visible span {
+.photo-entry-trigger:focus-visible span {
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
-html:has(.musings-dialog[open]) {
+html:has(.reader-dialog[open]) {
     overflow: hidden;
 }
 
-.musings-dialog {
+.reader-dialog {
     position: fixed;
     inset: 0;
     box-sizing: border-box;
@@ -318,7 +323,7 @@ html:has(.musings-dialog[open]) {
     font: 400 1rem/1.7 "Lora", Georgia, serif;
 }
 
-.musings-dialog-actions {
+.reader-dialog-actions {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -328,7 +333,7 @@ html:has(.musings-dialog[open]) {
     background: inherit;
 }
 
-.musings-reader {
+.reader-content {
     box-sizing: content-box;
     max-width: 40rem;
     margin-inline: auto;
@@ -336,14 +341,14 @@ html:has(.musings-dialog[open]) {
     overflow-wrap: anywhere;
 }
 
-.musings-reader > h2 {
+#musingsDialogTitle {
     margin: 0 0 1.5rem;
     font-size: 2rem;
     font-weight: 500;
     line-height: 1.2;
 }
 
-.musings-reader:has(#musingsIndex:not([hidden])) > h2 {
+.reader-content:has(#musingsIndex:not([hidden])) > #musingsDialogTitle {
     font-size: 1.25rem;
     line-height: 1.5;
 }
@@ -362,17 +367,17 @@ html:has(.musings-dialog[open]) {
     margin-top: 0.65rem;
 }
 
-.musings-reader a {
+.reader-content a {
     color: inherit;
     text-underline-offset: 0.18em;
 }
 
-.musings-reader img {
+.reader-content img {
     max-width: 100%;
     height: auto;
 }
 
-.musings-reader pre {
+.reader-content pre {
     overflow: auto;
 }
 
