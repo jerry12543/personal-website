@@ -12,16 +12,13 @@ const socialGroups = [
   ["chess.com", "instagram", "github"],
 ];
 let selectedSocialGroup = 0;
-let hoveredSocialGroup = null;
-let focusedSocialGroup = null;
 let footerSocialData = [];
 
 function renderFooterSocials() {
   const container = document.getElementById("footerSocials");
   container.replaceChildren();
 
-  const displayedGroup = hoveredSocialGroup ?? focusedSocialGroup ?? selectedSocialGroup;
-  const groupItems = socialGroups[displayedGroup]
+  const groupItems = socialGroups[selectedSocialGroup]
     .map((name) => footerSocialData.find((social) => social.name === name))
     .filter(Boolean);
 
@@ -49,37 +46,17 @@ function renderFooterSocials() {
 
   document.querySelectorAll(".footer-social-category").forEach((button) => {
     const group = Number(button.dataset.socialGroup);
-    button.classList.toggle("is-highlighted", group === displayedGroup);
     button.setAttribute("aria-pressed", String(group === selectedSocialGroup));
   });
 }
 
 const socialCategories = document.querySelector(".footer-social-categories");
-socialCategories.addEventListener("pointerover", (event) => {
-  const button = event.target.closest(".footer-social-category");
-  if (!button) return;
-  hoveredSocialGroup = Number(button.dataset.socialGroup);
-  renderFooterSocials();
-});
-socialCategories.addEventListener("pointerleave", () => {
-  hoveredSocialGroup = null;
-  renderFooterSocials();
-});
-socialCategories.addEventListener("focusin", (event) => {
-  const button = event.target.closest(".footer-social-category");
-  if (!button) return;
-  focusedSocialGroup = Number(button.dataset.socialGroup);
-  renderFooterSocials();
-});
-socialCategories.addEventListener("focusout", (event) => {
-  if (socialCategories.contains(event.relatedTarget)) return;
-  focusedSocialGroup = null;
-  renderFooterSocials();
-});
 socialCategories.addEventListener("click", (event) => {
   const button = event.target.closest(".footer-social-category");
   if (!button) return;
-  selectedSocialGroup = Number(button.dataset.socialGroup);
+  const group = Number(button.dataset.socialGroup);
+  if (group === selectedSocialGroup) return;
+  selectedSocialGroup = group;
   renderFooterSocials();
 });
 

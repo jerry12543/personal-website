@@ -484,9 +484,18 @@ section {
     transition: color 0.2s ease;
 }
 
-.footer-social-category:hover,
-.footer-social-category.is-highlighted {
+.footer-social-category[aria-pressed="true"] {
     color: var(--color-fg);
+}
+
+@media (hover: hover) {
+    .footer-social-categories:has(.footer-social-category:hover) .footer-social-category:not(:hover) {
+        color: var(--color-fg-muted);
+    }
+
+    .footer-social-category:hover {
+        color: var(--color-fg);
+    }
 }
 
 .footer-social-category:focus-visible {
