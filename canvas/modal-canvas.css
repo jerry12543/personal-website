@@ -1,1 +1,16 @@
-._container_1mqnq_1{width:100%;height:100%;position:absolute;inset:0;touch-action:none}._canvas_1mqnq_9{background-color:#fff;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+._container_1mqnq_1 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    touch-action: none
+}
+
+._canvas_1mqnq_9 {
+    background-color: #fff;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    touch-action: none
+}

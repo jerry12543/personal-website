@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
-    "build:modal": "vite build --mode modal",
+    "build:modal": "vite build --mode modal && cp dist/modal-canvas.iife.js dist/modal-canvas.css ..",
     "check:types": "tsc --noEmit -p tsconfig.app.json",
     "check:biome": "biome lint --diagnostic-level=error --no-errors-on-unmatched --files-ignore-unknown=true",
     "check": "npm run check:types && npm run check:biome",

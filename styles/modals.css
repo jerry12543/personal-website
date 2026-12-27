@@ -1,0 +1,194 @@
+.photo-section {
+    min-height: 0;
+    padding: clamp(8rem, 20svh, 14rem) 1.5rem;
+}
+
+.photo-section + .photo-section {
+    padding-block-start: 0;
+}
+
+.photo-entry {
+    position: relative;
+    width: min(24rem, 100%);
+}
+
+.photo-entry img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.photo-entry h2 {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: #fff;
+    font: 500 1.375rem/1.4 "Avenir Next", Avenir, system-ui, sans-serif;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.photo-entry-trigger {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    text-shadow: inherit;
+    cursor: pointer;
+}
+
+.waste-time-card:focus-visible,
+.photo-entry-trigger:focus-visible {
+    outline: none;
+}
+
+.waste-time-card:focus-visible .waste-time-card-content,
+.photo-entry-trigger:focus-visible span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+html:has(.reader-dialog[open]) {
+    overflow: hidden;
+}
+
+.reader-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color-scheme: light;
+    background: #8c001a;
+    color: var(--color-fg);
+    font: 400 1rem/1.7 "Lora", Georgia, serif;
+}
+
+.reader-dialog-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--modal-close-inset);
+    background: inherit;
+}
+
+.reader-content {
+    box-sizing: content-box;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem 5rem;
+    overflow-wrap: anywhere;
+}
+
+#musingsDialogTitle {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.reader-content:has(#musingsIndex:not([hidden])) > #musingsDialogTitle,
+#creationsContent > :is(h1, h2) {
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+#musingsList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#musingsStatus:empty {
+    margin: 0;
+}
+
+#musingsList li + li {
+    margin-top: 0.65rem;
+}
+
+.reader-content a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+}
+
+.reader-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.reader-content pre {
+    overflow: auto;
+}
+
+/* ── Modal ── */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: var(--color-modal-bg);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.modal.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.modal-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.modal > .modal-close {
+    position: fixed;
+    inset: var(--modal-close-inset) var(--modal-close-inset) auto auto;
+    z-index: 101;
+    color: var(--color-fg);
+}
+
+.modal > .modal-close:focus-visible {
+    outline-color: #192c3d;
+    box-shadow: 0 0 0 2px currentColor;
+}
+
+/* ── Infinite Canvas ── */
+.infinite-canvas-host {
+    position: absolute;
+    inset: 0;
+}
+
+.modal:not(.open) .infinite-canvas-host {
+    visibility: hidden;
+}

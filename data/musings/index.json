@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "title": "the definitive monster rankings",
+        "file": "md-files/monster-rankings.md"
+    },
+    {
+        "title": "scenes of all time",
+        "file": "md-files/scenes.md"
+    }
+]

@@ -1,0 +1,209 @@
+/* ── Footer ── */
+.footer {
+    background: transparent;
+    height: 100vh;
+    overflow: visible;
+}
+
+.footer-upper {
+    height: 50vh;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 48px 40px 48px;
+    background: var(--color-bg);
+    position: relative;
+    z-index: 2;
+}
+
+.footer-taglines {
+    text-align: right;
+    color: var(--color-fg-muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1rem, 5vh, 1.5rem);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 48px;
+}
+
+.footer-taglines p {
+    margin: 0;
+}
+
+.footer-wordmark {
+    position: sticky;
+    bottom: 0;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.footer-wordmark-text {
+    font-family: "Cinzel", serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 8vw, 8rem);
+    color: var(--color-fg);
+    opacity: 0.12;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    line-height: 0.85;
+}
+
+.footer-wordmark-link {
+    pointer-events: auto;
+    text-decoration: none;
+}
+
+.footer-wordmark-link:hover .footer-wordmark-text,
+.footer-wordmark-link:focus-visible .footer-wordmark-text {
+    opacity: 0.42;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 48px;
+}
+
+.footer-social-categories {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55em;
+    color: var(--color-fg-muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1rem, 2.2vh, 1.25rem);
+    line-height: 1.2;
+}
+
+.footer-social-category {
+    display: inline;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none !important;
+    color: var(--color-fg-muted);
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.footer-social-category[aria-pressed="true"] {
+    color: var(--color-fg);
+}
+
+@media (hover: hover) {
+    .footer-social-categories:has(.footer-social-category:hover) .footer-social-category:not(:hover) {
+        color: var(--color-fg-muted);
+    }
+
+    .footer-social-category:hover {
+        color: var(--color-fg);
+    }
+}
+
+.footer-social-category:focus-visible {
+    outline: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-social-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-wordmark-link:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 5px;
+}
+
+.footer-social-link {
+    display: flex;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    color: var(--color-fg-muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.5rem, 4vh, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    padding: 6px 0;
+    transition: color 0.25s ease;
+}
+
+.footer-social-link:hover {
+    color: var(--color-fg);
+}
+
+.footer-social-link .social-icon {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: 0.7em;
+    opacity: 0;
+    transform: translateX(-0.3em);
+    transition:
+        opacity 0.25s ease,
+        transform 0.3s ease;
+}
+
+.footer-social-link:hover .social-icon {
+    opacity: 0.7;
+    transform: translateX(0);
+}
+
+.footer-social-link .social-name {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.footer-social-link:hover .social-name {
+    transform: translateX(calc(0.7em + 12px));
+}
+
+.footer-social-link .social-icon svg {
+    width: 0.7em;
+    height: 0.7em;
+    flex-shrink: 0;
+    fill: currentColor;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .footer-social-link {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .footer-upper {
+        box-sizing: border-box;
+        height: 50vh;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 1.5rem;
+        padding-left: 24px;
+    }
+
+    .footer-links {
+        margin-bottom: 0;
+    }
+
+    .footer-taglines {
+        align-self: flex-end;
+        margin-bottom: 0;
+    }
+}

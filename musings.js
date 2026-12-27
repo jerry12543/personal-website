@@ -20,7 +20,7 @@ function startRequest() {
 }
 
 async function fetchLocal(url, signal) {
-  const response = await fetch(url, { signal });
+  const response = await fetch(url, { signal, cache: "no-cache" });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response;
 }
