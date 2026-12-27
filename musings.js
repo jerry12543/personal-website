@@ -1,7 +1,6 @@
 const trigger = document.getElementById("musingsOpen");
 const dialog = document.getElementById("musingsDialog");
 const closeButton = document.getElementById("musingsClose");
-const backButton = document.getElementById("musingsBack");
 const title = document.getElementById("musingsDialogTitle");
 const index = document.getElementById("musingsIndex");
 const list = document.getElementById("musingsList");
@@ -30,7 +29,7 @@ function showIndex() {
   title.textContent = "musings";
   article.replaceChildren();
   article.hidden = true;
-  backButton.hidden = true;
+  closeButton.setAttribute("aria-label", "Close musings");
   index.hidden = false;
   dialog.scrollTop = 0;
   (lastLink ?? title).focus({ preventScroll: true });
@@ -84,7 +83,7 @@ async function showPost(link) {
   const heading = link.textContent;
   title.textContent = heading;
   index.hidden = true;
-  backButton.hidden = false;
+  closeButton.setAttribute("aria-label", "Back to musings");
   article.hidden = false;
   article.textContent = "Loading...";
   dialog.scrollTop = 0;
@@ -133,8 +132,17 @@ async function openMusings() {
 }
 
 trigger.addEventListener("click", openMusings);
-closeButton.addEventListener("click", () => dialog.close());
-backButton.addEventListener("click", showIndex);
+
+function dismissMusings() {
+  if (article.hidden) dialog.close();
+  else showIndex();
+}
+
+closeButton.addEventListener("click", dismissMusings);
+dialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  dismissMusings();
+});
 list.addEventListener("click", event => {
   const link = event.target.closest("a");
   if (

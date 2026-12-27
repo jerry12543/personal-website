@@ -87,11 +87,22 @@ openBtn.addEventListener("click", (e) => {
   e.preventDefault();
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
+  modal.inert = false;
+  closeBtn.focus({ preventScroll: true });
 });
 
-closeBtn.addEventListener("click", () => {
+function closeGallery() {
+  openBtn.focus({ preventScroll: true });
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
+  modal.inert = true;
+}
+
+closeBtn.addEventListener("click", closeGallery);
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !modal.classList.contains("open")) return;
+  event.preventDefault();
+  closeGallery();
 });
 
 const wasteTimeSection = document.querySelector(".waste-time-section");

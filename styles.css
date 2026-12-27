@@ -1,4 +1,5 @@
 :root {
+    --modal-close-inset: 1.25rem;
     --color-bg: rgba(28, 2, 33, 1);
     /* background */
     --color-fg: rgba(255, 230, 232, 1);
@@ -311,8 +312,8 @@ html:has(.musings-dialog[open]) {
     overflow: auto;
     overscroll-behavior: contain;
     color-scheme: light;
-    background: #faf9f7;
-    color: #242224;
+    background: #8b2838;
+    color: #fff4ef;
     font: 400 1rem/1.7 "Lora", Georgia, serif;
 }
 
@@ -321,25 +322,9 @@ html:has(.musings-dialog[open]) {
     top: 0;
     z-index: 1;
     display: flex;
-    align-items: center;
-    padding: 0.75rem 1.25rem;
+    justify-content: flex-end;
+    padding: var(--modal-close-inset);
     background: inherit;
-}
-
-.musings-dialog-actions button {
-    min-height: 2.75rem;
-    border: 0;
-    padding: 0 0.5rem;
-    background: none;
-    color: inherit;
-    font: 500 1rem/1 "Avenir Next", Avenir, system-ui, sans-serif;
-    cursor: pointer;
-}
-
-#musingsClose {
-    width: 2.75rem;
-    margin-inline-start: auto;
-    font-size: 1.5rem;
 }
 
 .musings-reader {
@@ -404,21 +389,32 @@ html:has(.musings-dialog[open]) {
 }
 
 .modal-close {
-    position: fixed;
-    top: 1.5rem;
-    left: 1.5rem;
-    z-index: 101;
-    background: none;
-    border: none;
-    color: var(--color-fg-muted);
-    font-size: 1.25rem;
-    cursor: pointer;
-    /*transition: color 0.2s ease;*/
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
     padding: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
 }
 
-.modal-close:hover {
-    color: var(--color-fg);
+.modal-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.modal > .modal-close {
+    position: fixed;
+    inset: var(--modal-close-inset) var(--modal-close-inset) auto auto;
+    z-index: 101;
+    color: #fff4ef;
+}
+
+.modal > .modal-close:focus-visible {
+    outline-color: #192c3d;
+    box-shadow: 0 0 0 2px currentColor;
 }
 
 /* ── Infinite Canvas ── */
