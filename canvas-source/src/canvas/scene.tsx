@@ -1,4 +1,4 @@
-import { KeyboardControls, Stats, useKeyboardControls, useProgress } from "@react-three/drei";
+import { KeyboardControls, useKeyboardControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as React from "react";
 import * as THREE from "three";
@@ -327,12 +327,10 @@ const createInitialState = (camZ: number): ControllerState => ({
 
 function SceneController({
   media,
-  onTextureProgress,
   instantAppear,
   onMediaClick,
 }: {
   media: MediaItem[];
-  onTextureProgress?: (progress: number) => void;
   instantAppear: boolean;
   onMediaClick?: (media: MediaItem) => void;
 }) {
@@ -344,18 +342,6 @@ function SceneController({
   const cameraGridRef = React.useRef<CameraGridState>({ cx: 0, cy: 0, cz: 0, camZ: camera.position.z });
 
   const [chunks, setChunks] = React.useState<ChunkData[]>([]);
-
-  const { progress } = useProgress();
-  const maxProgress = React.useRef(0);
-
-  React.useEffect(() => {
-    const rounded = Math.round(progress);
-
-    if (rounded > maxProgress.current) {
-      maxProgress.current = rounded;
-      onTextureProgress?.(rounded);
-    }
-  }, [progress, onTextureProgress]);
 
   React.useEffect(() => {
     const canvas = gl.domElement;
@@ -572,9 +558,6 @@ function SceneController({
 
 export function InfiniteCanvasScene({
   media,
-  onTextureProgress,
-  showFps = false,
-  showControls = false,
   cameraFov = 60,
   cameraNear = 1,
   cameraFar = 500,
@@ -606,26 +589,10 @@ export function InfiniteCanvasScene({
           <fog attach="fog" args={[fogColor, fogNear, fogFar]} />
           <SceneController
             media={media}
-            onTextureProgress={onTextureProgress}
             instantAppear={instantAppear}
             onMediaClick={onMediaClick}
           />
-          {showFps && <Stats className={styles.stats} />}
         </Canvas>
-
-        {showControls && (
-          <div className={styles.controlsPanel}>
-            {isTouchDevice ? (
-              <>
-                <b>Drag</b> Pan · <b>Pinch</b> Zoom
-              </>
-            ) : (
-              <>
-                <b>WASD</b> Move · <b>QE</b> Up/Down · <b>Scroll/Space</b> Zoom
-              </>
-            )}
-          </div>
-        )}
       </div>
     </KeyboardControls>
   );

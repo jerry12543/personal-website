@@ -16,7 +16,6 @@ export type ChunkOffset = {
   dx: number;
   dy: number;
   dz: number;
-  dist: number;
 };
 
 export const CHUNK_OFFSETS: ChunkOffset[] = run(() => {
@@ -25,9 +24,7 @@ export const CHUNK_OFFSETS: ChunkOffset[] = run(() => {
   for (let dx = -maxDist; dx <= maxDist; dx++) {
     for (let dy = -maxDist; dy <= maxDist; dy++) {
       for (let dz = -maxDist; dz <= maxDist; dz++) {
-        const dist = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz));
-        if (dist > maxDist) continue;
-        offsets.push({ dx, dy, dz, dist });
+        offsets.push({ dx, dy, dz });
       }
     }
   }

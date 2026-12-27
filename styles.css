@@ -5,13 +5,6 @@
     /* text */
     --color-fg-muted: rgba(255, 230, 232, 0.45);
     /* faded text */
-    --color-border: rgba(255, 230, 232, 0.2);
-    /* subtle border */
-    --color-surface-hover: rgba(255,
-            230,
-            232,
-            0.07);
-    /* hover background tint */
     --color-modal-bg: #a4c4df;
 }
 
@@ -159,11 +152,6 @@ section {
 .waste-time-card:focus-visible {
     outline: 1px solid currentColor;
     outline-offset: 3px;
-}
-
-.waste-time-card:hover::before,
-.waste-time-card:focus-visible::before {
-    opacity: 1;
 }
 
 .waste-time-card-content {
@@ -404,17 +392,6 @@ section {
 
 .footer-taglines p {
     margin: 0;
-}
-
-.footer-portfolio-link a {
-    color: var(--color-fg-muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.footer-portfolio-link a:hover,
-.footer-portfolio-link a:focus-visible {
-    color: var(--color-fg);
 }
 
 .footer-wordmark {

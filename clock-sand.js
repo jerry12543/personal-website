@@ -185,6 +185,8 @@
 
   function render() {
     animationFrame = 0;
+    if (scrollProgress >= 1) return;
+
     const parts = getTimeParts();
     const visibleTime = getVisibleTime(parts);
     const dissolveTimeline = clamp((scrollProgress - 0.3) / 0.7);
@@ -285,7 +287,9 @@
   }
 
   function queueRender() {
-    if (!animationFrame) animationFrame = window.requestAnimationFrame(render);
+    if (scrollProgress < 1 && !animationFrame) {
+      animationFrame = window.requestAnimationFrame(render);
+    }
   }
 
   function updateScroll() {
@@ -306,6 +310,8 @@
 
   function scheduleClockTick() {
     window.clearTimeout(clockTimer);
+    if (scrollProgress >= 1) return;
+
     const interval = scrollProgress >= 0.36 ? 100 : 1000;
     clockTimer = window.setTimeout(() => {
       queueRender();
@@ -317,7 +323,6 @@
   window.addEventListener("resize", resize);
   window.addEventListener("resize", updateScroll);
   reducedMotion.addEventListener("change", updateScroll);
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (window.scrollY > 0) window.scrollTo(0, 0);
   updateScroll();
   resize();

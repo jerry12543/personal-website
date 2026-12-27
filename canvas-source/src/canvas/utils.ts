@@ -39,12 +39,6 @@ export const getChunkUpdateThrottleMs = (isZooming: boolean, zoomSpeed: number):
   return 100;
 };
 
-export const getMediaDimensions = (media: HTMLImageElement | undefined) => {
-  const width = media instanceof HTMLImageElement ? media.naturalWidth || media.width : undefined;
-  const height = media instanceof HTMLImageElement ? media.naturalHeight || media.height : undefined;
-  return { width, height };
-};
-
 export const generateChunkPlanes = (cx: number, cy: number, cz: number, mediaCount: number): PlaneData[] => {
   const planes: PlaneData[] = [];
   const seed = hashString(`${cx},${cy},${cz}`);

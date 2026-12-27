@@ -1,7 +1,6 @@
 const fallbackSocials = [
   { name: "beli", url: "https://beliapp.co/app/jerry12543" },
   { name: "github", url: "https://github.com/jerry12543" },
-  { name: "linkedin", url: "https://linkedin.com/in/jerry-y-zhu" },
   { name: "instagram", url: "https://instagram.com/_jerryzhu_" },
   { name: "spotify", url: "https://open.spotify.com/user/jyz21b" },
   { name: "letterboxd", url: "https://letterboxd.com/jerry12543/" },
